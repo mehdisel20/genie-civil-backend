@@ -10,9 +10,11 @@ import java.time.LocalDateTime;
 public class PointageDTO {
     private Long idPointage;
     private Long idUtilisateur;
+    private Long idClient;
     private LocalDateTime dateHeureDebut;
     private LocalDateTime dateHeureFin;
     private String description;
     private Integer dureeMinutes;
+    private Boolean valideAdmin;
     private LocalDateTime dateSaisie;
 }

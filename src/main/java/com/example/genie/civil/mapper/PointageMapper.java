@@ -11,9 +11,11 @@ import java.util.List;
 public interface PointageMapper {
 
     @Mapping(source = "utilisateur.idUtilisateur", target = "idUtilisateur")
+    @Mapping(source = "client.idClient", target = "idClient")
     PointageDTO toDTO(Pointage pointage);
 
     @Mapping(target = "utilisateur", ignore = true)
+    @Mapping(target = "client", ignore = true)
     Pointage toEntity(PointageDTO dto);
 
     List<PointageDTO> toDTOList(List<Pointage> pointages);

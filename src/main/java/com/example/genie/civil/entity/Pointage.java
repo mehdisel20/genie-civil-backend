@@ -29,10 +29,14 @@ public class Pointage {
     private LocalDateTime dateHeureFin;
     private String description;
     private Integer dureeMinutes;
+    private Boolean valideAdmin;
     private LocalDateTime dateSaisie;
 
     @PrePersist
     protected void onCreate() {
         dateSaisie = LocalDateTime.now();
+        if (valideAdmin == null) {
+            valideAdmin = false;
+        }
     }
 }

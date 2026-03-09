@@ -1,4 +1,5 @@
 package com.example.genie.civil.repository;
+
 import com.example.genie.civil.entity.Pointage;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
@@ -17,5 +18,10 @@ public interface PointageRepository extends JpaRepository<Pointage, Long> {
             LocalDateTime start,
             LocalDateTime end
     );
-//Ça sera crucial pour calcul heures.
+
+    boolean existsByUtilisateur_IdUtilisateurAndDateHeureDebutLessThanAndDateHeureFinGreaterThan(
+            Long idUtilisateur,
+            LocalDateTime dateHeureFin,
+            LocalDateTime dateHeureDebut
+    );
 }
